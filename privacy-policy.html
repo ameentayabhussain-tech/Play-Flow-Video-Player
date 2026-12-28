@@ -183,10 +183,11 @@
             <li><strong>Device data:</strong> Review or revoke Android permissions, disable notifications, clear playback history/cache where the app provides those controls, delete files through the app or a file manager, clear app storage, or uninstall. Removing the app does not necessarily remove shared-storage files.</li>
             <li><strong>Delete your account in the app:</strong> Open <strong>Settings → Account → Delete Account</strong> and confirm. Reauthentication may be required. The app sends the deletion request to its account service and signs you out if the request is accepted.</li>
             <li><strong>Request account deletion by email:</strong> If you cannot access the app, mail us at <a href="https://mail.google.com/mail/u/0/?fs=1&amp;to=playflowsupport@gmail.com&amp;su=Play+Flow+account+deletion&amp;tf=cm" target="_blank" rel="noopener noreferrer">playflowsupport@gmail.com</a> with the subject <strong>Play Flow account deletion</strong>. Include enough information for us to identify and verify your account. Do not send your password or verification codes. We typically respond to support emails within 12–24 hours; this is an acknowledgement target, not a guarantee that deletion is completed within that time. The request is processed after verification and acceptance by the account service.</li>
-            <li><strong>Data deleted:</strong> Account deletion is intended to remove the Firebase Authentication account and Play Flow account records under our control, subject to any retention required by law.</li>
-            <li><strong>Data not deleted:</strong> Account deletion does not delete files stored on your device, Google Play purchase or subscription records, information held independently by third-party providers, or files in your Google Drive or OneDrive. Data legally required to be retained may be kept for the period required by law.</li>
+            <li><strong>Data deleted:</strong> Account deletion is intended to remove the Firebase Authentication account, user profile, and wallet records. The purchase ledger is handled as described below.</li>
+            <li><strong>Purchase ledger retained after account deletion:</strong> To prevent duplicate purchase rewards and preserve purchase verification records, the backend keeps a purchase-ledger entry after account deletion. The Firebase UID is removed from that entry, but a SHA-256 hash of the purchase token (used as the document key), product ID, purchase type and status, expiry information, reward-grant status, and update timestamp remain. The current backend does not automatically expire or delete these ledger entries; they remain until manually deleted. Google Play separately retains its own transaction records.</li>
+            <li><strong>Other data not deleted:</strong> Account deletion does not delete files stored on your device, information held independently by third-party providers, or files in your Google Drive or OneDrive. Data legally required to be retained may be kept for the period required by law.</li>
             <li><strong>Cloud and purchases:</strong> Disconnect or revoke provider access in the relevant account/provider settings. Manage or cancel subscriptions separately in Google Play; deleting a Play Flow account does not itself cancel a Google Play subscription.</li>
-            <li><strong>Other privacy requests:</strong> For access, correction, export, consent, or other privacy requests, email <a href="https://mail.google.com/mail/u/0/?fs=1&amp;to=playflowsupport@gmail.com&amp;su=Play+Flow+account+deletion&amp;tf=cm" target="_blank" rel="noopener noreferrer">playflowsupport@gmail.com</a> and identify your request and region. We may need to verify your identity. A data export is handled as a request, not an in-app export feature. Play Flow does not currently provide a separate request to delete selected account data while keeping the account active.</li>
+            <li><strong>Other privacy requests:</strong> For access, correction, export, consent, or other privacy requests, email <a href="https://mail.google.com/mail/u/0/?fs=1&amp;to=playflowsupport@gmail.com&amp;su=Play+Flow+privacy+request&amp;tf=cm" target="_blank" rel="noopener noreferrer">playflowsupport@gmail.com</a> and identify your request and region. We may need to verify your identity. A data export is handled as a request, not an in-app export feature. Play Flow does not currently provide a separate request to delete selected account data while keeping the account active.</li>
           </ul>
         </section>
 
@@ -225,7 +226,7 @@
         </nav>
       </aside>
     </div>
-  
+
     <footer>
       <div class="footer-brand">PLAY FLOW</div>
       <div>Privacy information for Play Flow users</div>
